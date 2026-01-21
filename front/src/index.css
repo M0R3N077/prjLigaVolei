@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=League+Spartan:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 11% 13%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 11% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 11% 13%;
+
+    --primary: 2 82% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 11% 13%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 210 7% 40%;
+
+    --accent: 2 82% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 2 82% 54%;
+
+    --radius: 0.5rem;
+
+    --lvsr-red: 2 82% 54%;
+    --lvsr-red-dark: 2 82% 42%;
+    --lvsr-red-light: 2 74% 60%;
+    --lvsr-dark: 210 11% 13%;
+    --lvsr-gray: 210 7% 40%;
+    --lvsr-light: 0 0% 99%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 11% 13%;
+    --sidebar-primary: 2 82% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 210 11% 13%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 2 82% 54%;
+  }
+
+  .dark {
+    --background: 210 11% 13%;
+    --foreground: 0 0% 99%;
+
+    --card: 210 7% 17%;
+    --card-foreground: 0 0% 99%;
+
+    --popover: 210 7% 17%;
+    --popover-foreground: 0 0% 99%;
+
+    --primary: 2 82% 54%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 210 11% 13%;
+
+    --muted: 210 7% 21%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 2 82% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 7% 25%;
+    --input: 210 7% 25%;
+    --ring: 2 82% 54%;
+
+    --lvsr-red: 2 82% 54%;
+    --lvsr-red-dark: 2 82% 42%;
+    --lvsr-red-light: 2 74% 60%;
+    --lvsr-dark: 210 11% 13%;
+    --lvsr-gray: 210 7% 21%;
+    --lvsr-light: 0 0% 99%;
+
+    --sidebar-background: 210 11% 13%;
+    --sidebar-foreground: 0 0% 99%;
+    --sidebar-primary: 2 82% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 7% 21%;
+    --sidebar-accent-foreground: 0 0% 99%;
+    --sidebar-border: 210 7% 25%;
+    --sidebar-ring: 2 82% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .font-anton {
+    font-family: 'Anton', sans-serif;
+  }
+  
+  .font-montserrat {
+    font-family: 'Montserrat', sans-serif;
+  }
+  
+  .font-spartan {
+    font-family: 'League Spartan', sans-serif;
+  }
+
+  .gradient-lvsr {
+    background: linear-gradient(135deg, hsl(2 82% 54%) 0%, hsl(2 82% 42%) 100%);
+  }
+  
+  .text-gradient-lvsr {
+    background: linear-gradient(135deg, hsl(2 82% 54%) 0%, hsl(2 82% 42%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      to bottom,
+      hsl(210 11% 13% / 0.85) 0%,
+      hsl(210 11% 13% / 0.7) 50%,
+      hsl(210 11% 13% / 0.9) 100%
+    );
+  }
+
+  /* Elementos decorativos diagonais - marca da LVSR (C vermelho) */
+  .corner-decoration-bl {
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 220px;
+    height: 220px;
+    background-image: url('@/assets/red-element.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Pontas para dentro (centro), curva para fora (canto) */
+    transform: rotate(160deg);
+    z-index: 0;
+  }
+
+  .corner-decoration-tr {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background-image: url('@/assets/red-element.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Pontas para dentro (centro), curva para fora (canto) */
+    transform: rotate(-45deg);
+    z-index: 0;
+  }
+}
